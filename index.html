@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JulijaNiki News</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #1f3c68;
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      border-bottom: 4px solid #e6a817;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    #news-feed {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* LLPS-style news__item / social__item card layout */
+    .news__item.social__item {
+      background: #ffffff;
+      border: 1px solid #dce2ea;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .container.social__item__block {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .news__item__image.social__item__image {
+      flex: 0 0 280px;
+      background-color: #e9edf2;
+      overflow: hidden;
+    }
+
+    .lazy__load__img.cover {
+      width: 100%;
+      height: 100%;
+    }
+
+    .lazy__load__img.cover img.fit {
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .news__item__content.social__item__content {
+      flex: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .news__item__date.social__item__date {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #6c7a89;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .news__item__title {
+      font-size: 1.35rem;
+      color: #1f3c68;
+      margin-bottom: 10px;
+    }
+
+    .news__item__intro.social__item__intro {
+      font-size: 0.98rem;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .social__item__link.reset__a {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #1f3c68;
+      font-weight: bold;
+      font-size: 0.92rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    .social__item__link.reset__a:hover {
+      border-bottom-color: #e6a817;
+    }
+
+    @media (max-width: 700px) {
+      .container.social__item__block {
+        flex-direction: column;
+      }
+
+      .news__item__image.social__item__image {
+        flex: none;
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>JulijaNiki News</h1>
+    <p>RDC talks, Baldi's Basics Plus, school updates &amp; more</p>
+  </header>
+
+  <main class="page-wrapper">
+    <ul id="news-feed"></ul>
+  </main>
+
+  <script src="news.js"></script>
+  <script>
+    renderJulijaNikiNews("#news-feed");
+  </script>
+
+</body>
+</html>
